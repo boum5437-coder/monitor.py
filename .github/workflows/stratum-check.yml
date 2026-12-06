@@ -27,15 +27,16 @@ jobs:
       - name: Install dependencies
         run: python -m pip install certifi
 
-      - name: Run a 600-second test
+      - name: Run a 10-minute test
         shell: bash
         run: |
           status=0
-          timeout --signal=INT --kill-after=15s 60s \
+
+          timeout --signal=INT --kill-after=60s 10m \
             python -u monitor.py || status=$?
 
           if [ "$status" -eq 124 ]; then
-            echo "Scheduled test duration completed."
+            echo "Test duration completed."
             exit 0
           fi
 
